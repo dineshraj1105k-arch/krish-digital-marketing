@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dineshraj — Digital Marketing Freelancer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── TOKENS ──────────────────────────────────────────── */
+    :root {
+      --bg:        #0F1629;
+      --bg2:       #151d38;
+      --bg3:       #1a2445;
+      --accent:    #4F8EF7;
+      --accent2:   #7fb3ff;
+      --text:      #F0F4FF;
+      --muted:     #8A9BBF;
+      --card:      #192040;
+      --border:    rgba(79,142,247,.18);
+      --radius:    14px;
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    /* ─── RESET ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a  { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ─── UTILITIES ───────────────────────────────────────── */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .accent    { color: var(--accent); }
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 100px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(79,142,247,.35);
+    }
+    .btn-primary:hover { box-shadow: 0 12px 36px rgba(79,142,247,.5); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(15,22,41,.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background .3s;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -.01em;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: .9rem;
+      color: var(--muted);
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { display: flex; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: .3s;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 16px 24px;
+      color: var(--muted);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+      transition: color .2s, background .2s;
+    }
+    .mobile-menu a:hover { color: var(--text); background: var(--bg3); }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(79,142,247,.18) 0%, transparent 65%);
+      top: -150px; right: -200px;
+      pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(79,142,247,.1) 0%, transparent 65%);
+      bottom: -100px; left: -100px;
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79,142,247,.12);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: .82rem;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .4; transform: scale(.7); }
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero-typing-wrap {
+      display: inline-block;
+      color: var(--accent);
+      min-width: 260px;
+    }
+    #typing-text { border-right: 2px solid var(--accent); padding-right: 4px; }
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 480px;
+      margin-bottom: 36px;
+      line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+
+    /* Hero visual card */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      width: 100%;
+      max-width: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #a78bfa);
+    }
+    .profile-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .profile-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+    .profile-role {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 24px;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .skill-tag {
+      background: rgba(79,142,247,.12);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+    }
+    .availability-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+      color: #4ade80;
+      font-weight: 500;
+    }
+    .availability-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+
+    /* ─── ABOUT ───────────────────────────────────────────── */
+    .about { padding: 100px 0; background: var(--bg2); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .metric-value {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .metric-desc { font-size: .82rem; color: var(--muted); margin-top: 5px; }
+    .about-text p { color: var(--muted); margin-bottom: 16px; line-height: 1.8; }
+    .tools-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .tool {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 7px 16px;
+      border-radius: 100px;
+      font-size: .83rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ─── SERVICES ────────────────────────────────────────── */
+    .services { padding: 100px 0; }
+    .services-header { text-align: center; margin-bottom: 56px; }
+    .services-header .section-sub { margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      cursor: default;
+    }
+    .service-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(79,142,247,.12);
+    }
+    .service-icon {
+      width: 50px; height: 50px;
+      background: rgba(79,142,247,.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    .service-card p { color: var(--muted); font-size: .9rem; line-height: 1.7; }
+    .service-features {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .service-feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    .service-feature::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+      font-size: .8rem;
+    }
+
+    /* ─── PORTFOLIO ───────────────────────────────────────── */
+    .portfolio { padding: 100px 0; background: var(--bg2); }
+    .portfolio-header { text-align: center; margin-bottom: 56px; }
+    .portfolio-header .section-sub { margin: 0 auto; }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.3);
+    }
+    .project-thumb {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-body { padding: 22px; }
+    .project-tag {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .project-body h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .project-body p { color: var(--muted); font-size: .88rem; line-height: 1.6; margin-bottom: 16px; }
+    .project-result {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(79,142,247,.1);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: .82rem;
+      color: var(--accent2);
+      font-weight: 600;
+    }
+
+    /* ─── TESTIMONIALS ────────────────────────────────────── */
+    .testimonials { padding: 100px 0; }
+    .testimonials-header { text-align: center; margin-bottom: 56px; }
+    .testimonials-header .section-sub { margin: 0 auto; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .testimonial-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color .25s;
+    }
+    .testimonial-card:hover { border-color: var(--accent); }
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+    .star { color: #fbbf24; font-size: 1rem; }
+    .testimonial-card blockquote {
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.75;
+      margin-bottom: 22px;
+      font-style: italic;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: .95rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-weight: 600;
+      font-size: .9rem;
+    }
+    .author-biz { font-size: .8rem; color: var(--muted); }
+
+    /* ─── CONTACT ─────────────────────────────────────────── */
+    .contact { padding: 100px 0; background: var(--bg2); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info h2 { margin-bottom: 14px; }
+    .contact-info p { color: var(--muted); margin-bottom: 36px; line-height: 1.8; }
+    .contact-links { display: flex; flex-direction: column; gap: 16px; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: .95rem;
+      transition: color .2s;
+    }
+    .contact-link:hover { color: var(--text); }
+    .contact-link-icon {
+      width: 40px; height: 40px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: .95rem;
+      outline: none;
+      transition: border-color .2s;
+      -webkit-appearance: none;
+    }
+    .form-group select { cursor: pointer; }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--accent); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      font-size: 1rem;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+    footer span { color: var(--accent); }
+
+    /* ─── SCROLL REVEAL ───────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .services-grid,
+      .portfolio-grid,
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .services-grid,
+      .portfolio-grid,
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .about-metrics { grid-template-columns: 1fr 1fr; }
+      .hero-stats { gap: 20px; flex-wrap: wrap; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ──────────────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#home">D<span>.</span>Raj</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Work</a></li>
+        <li><a href="#testimonials">Clients</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="#contact">Hire Me</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#about"        onclick="closeMobile()">About</a>
+      <a href="#services"     onclick="closeMobile()">Services</a>
+      <a href="#portfolio"    onclick="closeMobile()">Work</a>
+      <a href="#testimonials" onclick="closeMobile()">Clients</a>
+      <a href="#contact"      onclick="closeMobile()">Hire Me</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">Available for freelance work</div>
+          <h1>
+            Hi, I'm Dineshraj<br>
+            I grow brands with<br>
+            <span class="hero-typing-wrap"><span id="typing-text"></span></span>
+          </h1>
+          <p class="hero-desc">
+            A passionate digital marketer helping small businesses and startups build their online presence, attract the right audience, and turn clicks into paying customers.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#portfolio">See My Work</a>
+            <a class="btn btn-outline" href="#contact">Get in Touch</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">15+</div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+            <div>
+              <div class="stat-num">3×</div>
+              <div class="stat-label">Avg. ROI Delivered</div>
+            </div>
+            <div>
+              <div class="stat-num">12+</div>
+              <div class="stat-label">Happy Clients</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="profile-card">
+            <div class="profile-avatar">DR</div>
+            <div class="profile-name">Dineshraj</div>
+            <div class="profile-role">Digital Marketing Freelancer</div>
+            <div class="skill-tags">
+              <span class="skill-tag">SEO</span>
+              <span class="skill-tag">Google Ads</span>
+              <span class="skill-tag">Social Media</span>
+              <span class="skill-tag">Content</span>
+              <span class="skill-tag">Email Marketing</span>
+              <span class="skill-tag">Analytics</span>
+            </div>
+            <div class="availability-badge">Open to new projects</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <span class="section-label">About Me</span>
+          <h2 class="section-title">Results-focused marketer. Real growth, real numbers.</h2>
+          <p>
+            I'm Dineshraj, a freelance digital marketer on a mission to help businesses grow online. I combine data-driven strategies with creative storytelling to make brands stand out in crowded digital spaces.
+          </p>
+          <p>
+            Whether you're a local shop wanting more foot traffic or a startup looking for your first 1,000 customers, I build marketing plans that are tailored to your goals and your budget — not a copy-paste template.
+          </p>
+          <div class="tools-list">
+            <span class="tool">Google Analytics</span>
+            <span class="tool">Meta Ads Manager</span>
+            <span class="tool">SEMrush</span>
+            <span class="tool">Canva</span>
+            <span class="tool">Mailchimp</span>
+            <span class="tool">HubSpot</span>
+            <span class="tool">WordPress</span>
+            <span class="tool">Google Search Console</span>
+          </div>
+        </div>
+        <div class="about-metrics reveal">
+          <div class="metric-card">
+            <div class="metric-value">120%</div>
+            <div class="metric-desc">Average organic traffic growth in 3 months</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">5×</div>
+            <div class="metric-desc">ROI on paid ad campaigns</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">54%</div>
+            <div class="metric-desc">Increase in social media followers</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">40%</div>
+            <div class="metric-desc">Reduction in cost-per-lead for clients</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ─────────────────────────────────────────── -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header reveal">
+        <span class="section-label">What I Do</span>
+        <h2 class="section-title">Services built for growth</h2>
+        <p class="section-sub">Every service I offer is focused on one thing: getting your business more visibility, more leads, and more revenue.</p>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card reveal">
+          <div class="service-icon">🔍</div>
+          <h3>Search Engine Optimization</h3>
+          <p>Rank higher on Google and attract visitors who are actively searching for what you offer.</p>
+          <div class="service-features">
+            <span class="service-feature">Keyword research & strategy</span>
+            <span class="service-feature">On-page & technical SEO</span>
+            <span class="service-feature">Link building</span>
+            <span class="service-feature">Monthly performance reports</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">📢</div>
+          <h3>Paid Advertising</h3>
+          <p>Get instant, targeted traffic with Google Ads and Meta Ads campaigns built to convert.</p>
+          <div class="service-features">
+            <span class="service-feature">Google Search & Display Ads</span>
+            <span class="service-feature">Facebook & Instagram Ads</span>
+            <span class="service-feature">A/B testing & optimization</span>
+            <span class="service-feature">ROI-focused reporting</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">📱</div>
+          <h3>Social Media Marketing</h3>
+          <p>Build a loyal audience and turn followers into customers with consistent, engaging content.</p>
+          <div class="service-features">
+            <span class="service-feature">Content calendar creation</span>
+            <span class="service-feature">Reel & post design</span>
+            <span class="service-feature">Community management</span>
+            <span class="service-feature">Growth analytics</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">✍️</div>
+          <h3>Content Marketing</h3>
+          <p>Blogs, landing pages, and copy that educate your audience and move them toward a decision.</p>
+          <div class="service-features">
+            <span class="service-feature">Blog writing & SEO content</span>
+            <span class="service-feature">Landing page copywriting</span>
+            <span class="service-feature">Content strategy</span>
+            <span class="service-feature">Brand voice development</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">📧</div>
+          <h3>Email Marketing</h3>
+          <p>Nurture leads and keep customers coming back with automated email campaigns that feel personal.</p>
+          <div class="service-features">
+            <span class="service-feature">Email sequence design</span>
+            <span class="service-feature">Automation & segmentation</span>
+            <span class="service-feature">Newsletter management</span>
+            <span class="service-feature">Open-rate optimization</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="service-icon">📊</div>
+          <h3>Analytics & Reporting</h3>
+          <p>Understand exactly what's working so every rupee you spend on marketing goes further.</p>
+          <div class="service-features">
+            <span class="service-feature">Google Analytics setup</span>
+            <span class="service-feature">Custom dashboard creation</span>
+            <span class="service-feature">Conversion tracking</span>
+            <span class="service-feature">Monthly strategy reviews</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PORTFOLIO ─────────────────────────────────────────── -->
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <div class="portfolio-header reveal">
+        <span class="section-label">My Work</span>
+        <h2 class="section-title">Projects that delivered results</h2>
+        <p class="section-sub">Real campaigns, real outcomes. Here's a snapshot of work I've done for clients across industries.</p>
+      </div>
+      <div class="portfolio-grid">
+
+        <div class="project-card reveal">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #1e3a5f, #2d6bbf);">🛒</div>
+          <div class="project-body">
+            <div class="project-tag">E-commerce · SEO</div>
+            <h3>Online Clothing Store Growth</h3>
+            <p>Helped a local clothing brand grow their organic traffic and online sales through keyword-targeted content and technical SEO fixes.</p>
+            <div class="project-result">📈 120% traffic increase in 90 days</div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #2d1b69, #7c3aed);">🍽️</div>
+          <div class="project-body">
+            <div class="project-tag">Local Business · Meta Ads</div>
+            <h3>Restaurant Lead Generation</h3>
+            <p>Ran a targeted Facebook and Instagram ad campaign for a restaurant, driving table bookings and online orders at a low cost per lead.</p>
+            <div class="project-result">💰 5× ROI on ad spend in 30 days</div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #14432a, #16a34a);">💼</div>
+          <div class="project-body">
+            <div class="project-tag">B2B · Content & Email</div>
+            <h3>SaaS Brand Awareness</h3>
+            <p>Built a content + email nurture strategy for a B2B SaaS startup, growing their newsletter list and warming leads for the sales team.</p>
+            <div class="project-result">✉️ 54% open rate, 300 new subscribers</div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #4a1942, #db2777);">💄</div>
+          <div class="project-body">
+            <div class="project-tag">Beauty · Social Media</div>
+            <h3>Beauty Brand Instagram Growth</h3>
+            <p>Managed content strategy and posting schedule for a beauty brand, growing their Instagram following and engagement organically.</p>
+            <div class="project-result">👥 2,000+ new followers in 60 days</div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #1c3544, #0ea5e9);">🏋️</div>
+          <div class="project-body">
+            <div class="project-tag">Fitness · Google Ads</div>
+            <h3>Gym Membership Campaign</h3>
+            <p>Ran Google Search Ads for a local gym targeting high-intent keywords, bringing in new memberships at below-target cost.</p>
+            <div class="project-result">🎯 40% lower cost per lead than goal</div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb" style="background: linear-gradient(135deg, #3b2a00, #d97706);">📚</div>
+          <div class="project-body">
+            <div class="project-tag">Education · Content</div>
+            <h3>EdTech Blog Strategy</h3>
+            <p>Wrote and optimized a series of blog posts for an online learning platform, helping them rank for competitive educational keywords.</p>
+            <div class="project-result">🔍 Page 1 ranking for 8 keywords</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ──────────────────────────────────────── -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="testimonials-header reveal">
+        <span class="section-label">Client Words</span>
+        <h2 class="section-title">What clients say</h2>
+        <p class="section-sub">I let the results do the talking — but here's what clients have to say about working with me.</p>
+      </div>
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card reveal">
+          <div class="stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <blockquote>"Dineshraj completely transformed our online presence. Our website traffic doubled in the first two months and we're getting leads we never had before. Best investment we made."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #4F8EF7, #7c3aed);">RK</div>
+            <div>
+              <div class="author-name">Ravi Kumar</div>
+              <div class="author-biz">Owner, StyleHouse Clothing</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <blockquote>"We were spending a lot on ads without real results. Dineshraj restructured our entire Meta campaign. Within a month, our bookings picked up significantly at a fraction of the cost."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #16a34a, #4F8EF7);">PL</div>
+            <div>
+              <div class="author-name">Priya Lakshmi</div>
+              <div class="author-biz">Manager, Spice Garden Restaurant</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <blockquote>"As a startup, we didn't have a big budget. Dineshraj was honest, strategic, and genuinely cared about our growth. The email sequences he built still run and convert for us today."</blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #db2777, #d97706);">AM</div>
+            <div>
+              <div class="author-name">Arjun Mehta</div>
+              <div class="author-biz">Co-founder, LearnUp SaaS</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ───────────────────────────────────────────── -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-label">Get in Touch</span>
+          <h2 class="section-title">Let's grow your business together</h2>
+          <p>Have a project in mind? Tell me about your business goals and I'll come back to you within 24 hours with ideas on how we can work together.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:hello@dineshraj.com">
+              <span class="contact-link-icon">✉️</span>
+              hello@dineshraj.com
+            </a>
+            <a class="contact-link" href="tel:+919999999999">
+              <span class="contact-link-icon">📞</span>
+              +91 8825541055
+            </a>
+            <a class="contact-link" href="#">
+              <span class="contact-link-icon">💼</span>
+              linkedin.com/in/dineshraj
+            </a>
+            <a class="contact-link" href="#">
+              <span class="contact-link-icon">📸</span>
+              @dineshraj.digital
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form reveal">
+          <div id="form-fields">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="Ravi Kumar" />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="ravi@example.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="service">Service Needed</label>
+              <select id="service">
+                <option value="">Select a service...</option>
+                <option>SEO</option>
+                <option>Paid Advertising</option>
+                <option>Social Media Marketing</option>
+                <option>Content Marketing</option>
+                <option>Email Marketing</option>
+                <option>Analytics & Reporting</option>
+                <option>Full Digital Marketing Package</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="budget">Monthly Budget</label>
+              <select id="budget">
+                <option value="">Select a budget range...</option>
+                <option>Under ₹10,000</option>
+                <option>₹10,000 – ₹25,000</option>
+                <option>₹25,000 – ₹50,000</option>
+                <option>₹50,000+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Tell me about your project</label>
+              <textarea id="message" placeholder="What's your business, what are your goals, and what challenges are you facing?"></textarea>
+            </div>
+            <button class="btn btn-primary form-submit" onclick="submitForm()">Send Message →</button>
+          </div>
+          <div class="form-success" id="form-success">
+            ✅ Message sent! I'll get back to you within 24 hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────── -->
+  <footer>
+    <p>© 2026 <span>Dineshraj</span> — Digital Marketing Freelancer · Crafted with passion 🚀</p>
+  </footer>
+
+  <!-- ─── SCRIPTS ───────────────────────────────────────────── -->
+  <script>
+    /* ── Typing hero animation ── */
+    const phrases = ['Smart SEO', 'Paid Ads', 'Social Media', 'Content Strategy', 'Email Funnels'];
+    let phraseIndex = 0, charIndex = 0, deleting = false;
+    const el = document.getElementById('typing-text');
+
+    function type() {
+      const current = phrases[phraseIndex];
+      if (!deleting) {
+        el.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === current.length) { deleting = true; setTimeout(type, 1800); return; }
+      } else {
+        el.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) { deleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; }
+      }
+      setTimeout(type, deleting ? 60 : 90);
+    }
+    type();
+
+    /* ── Mobile menu ── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    function closeMobile() { mobileMenu.classList.remove('open'); }
+
+    /* ── Scroll reveal ── */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    /* ── Contact form ── */
+    function submitForm() {
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) { alert('Please fill in your name, email, and message.'); return; }
+      document.getElementById('form-fields').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
